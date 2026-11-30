@@ -1,0 +1,406 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: #111c33;
+    padding: 25px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.sidebar p {
+    color: #94a3b8;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 15px;
+    color: white;
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    background: #1e3a5f;
+    border-radius: 8px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 250px;
+    padding: 40px;
+}
+
+h1 {
+    color: #38bdf8;
+    text-align: center;
+    margin-top: 100px;
+}
+
+p {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 15px;
+}
+
+.main h1 {
+    text-align: left;
+    margin-top: 0;
+}
+
+.main p {
+    text-align: left;
+}
+
+/* CARDS */
+
+.card {
+    background: #17243b;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    width: 280px;
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 20px;
+}
+
+.card h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.card h1 {
+    color: #22c55e;
+    margin-bottom: 10px;
+}
+
+/* ACTIVITY */
+
+.activity {
+    background: #17243b;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.activity h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+.activity p {
+    color: #cbd5e1;
+    margin: 15px 0;
+}
+
+/* TROUBLESHOOT */
+
+.troubleshoot {
+    background: #17243b;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.troubleshoot h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+.issue {
+    display: inline-block;
+    background: #243653;
+    color: white;
+    padding: 15px;
+    margin: 8px;
+    border-radius: 8px;
+}
+
+.troubleshoot button {
+    background: #243653;
+    color: white;
+    border: none;
+    padding: 15px;
+    margin: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.troubleshoot button:hover {
+    background: #0284c7;
+}
+
+#solution {
+    color: white;
+    background: #243653;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.troubleshoot details {
+    background: #243653;
+    color: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.troubleshoot summary {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.troubleshoot details p {
+    text-align: left;
+    margin: 12px;
+    color: white;
+}
+
+/* DIAGNOSTIC */
+
+.diagnostic {
+    background: #17243b;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.diagnostic h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.diagnostic button {
+    background: #0284c7;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.diagnostic h3 {
+    color: #22c55e;
+    margin-top: 20px;
+}
+
+/* NETWORK STATUS */
+
+.network-status {
+    background: #17243a;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.network-status p {
+    margin: 15px 0;
+}
+
+.network-status button {
+    background: #00bcd4;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* INTERACTIVE TROUBLESHOOTING */
+
+.interactive {
+    background: #17243a;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.interactive select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #24344d;
+    color: white;
+    border: 1px solid #00bcd4;
+    border-radius: 5px;
+}
+
+#solutionBox {
+    margin-top: 20px;
+    line-height: 2;
+}
+
+#solutionBox li {
+    margin-bottom: 8px;
+}
+
+/* HEALTH SCORE */
+
+.health-score {
+    background: #17243a;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.health-score h1 {
+    font-size: 35px;
+}
+
+.health-score h3 {
+    color: white;
+}
+
+/* PROGRESS BAR */
+
+#healthProgress {
+    width: 100%;
+    height: 18px;
+    display: block;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#healthProgress::-webkit-progress-bar {
+    background: #263449;
+    border-radius: 10px;
+}
+
+#healthProgress::-webkit-progress-value {
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+#healthProgress::-moz-progress-bar {
+    border-radius: 10px;
+}
+
+/* GOOD - GREEN */
+
+.good {
+    color: #22c55e !important;
+}
+
+#healthProgress.good::-webkit-progress-value {
+    background: #22c55e;
+}
+
+#healthProgress.good::-moz-progress-bar {
+    background: #22c55e;
+}
+
+/* AVERAGE - YELLOW */
+
+.average {
+    color: #facc15 !important;
+}
+
+#healthProgress.average::-webkit-progress-value {
+    background: #facc15;
+}
+
+#healthProgress.average::-moz-progress-bar {
+    background: #facc15;
+}
+
+/* POOR - RED */
+
+.poor {
+    color: #ef4444 !important;
+}
+
+#healthProgress.poor::-webkit-progress-value {
+    background: #ef4444;
+}
+
+#healthProgress.poor::-moz-progress-bar {
+    background: #ef4444;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 180px;
+        padding: 15px;
+    }
+
+    .main {
+        margin-left: 180px;
+        padding: 20px;
+    }
+
+    .card {
+        width: 100%;
+        margin-right: 0;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 140px;
+        padding: 10px;
+    }
+
+    .sidebar li {
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    .sidebar p {
+        font-size: 12px;
+    }
+
+    .main {
+        margin-left: 140px;
+        padding: 12px;
+    }
+
+}

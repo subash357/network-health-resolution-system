@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHRS - Network Health System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Light Mode */
+
+        body.light-mode {
+            background: #f1f5f9 !important;
+            color: #172033 !important;
+        }
+
+        body.light-mode .sidebar,
+        body.light-mode .card,
+        body.light-mode .health-score,
+        body.light-mode .activity,
+        body.light-mode .network-status,
+        body.light-mode .troubleshoot,
+        body.light-mode .interactive,
+        body.light-mode .diagnostic {
+            background: #ffffff !important;
+            color: #172033 !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        body.light-mode p,
+        body.light-mode h1,
+        body.light-mode h2,
+        body.light-mode h3,
+        body.light-mode h4,
+        body.light-mode label,
+        body.light-mode summary,
+        body.light-mode li {
+            color: #172033;
+        }
+
+        body.light-mode select,
+        body.light-mode textarea {
+            background: #f8fafc !important;
+            color: #172033 !important;
+            border: 1px solid #cbd5e1;
+        }
+
+        body.light-mode #complaintReport {
+            color: #172033;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #dashboardSection,
+        #networkStatusSection,
+        #troubleshootSection,
+        #historySection,
+        #settingsSection {
+            scroll-margin-top: 20px;
+        }
+
+        #refreshMessage {
+            color: #22c55e;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+        <h2>NHRS</h2>
+        <p>Network Health System</p>
+
+        <ul>
+            <li onclick="goToSection('dashboardSection')" style="cursor:pointer;">
+                Dashboard
+            </li>
+
+            <li onclick="goToSection('networkStatusSection')" style="cursor:pointer;">
+                Network Status
+            </li>
+
+            <li onclick="goToSection('troubleshootSection')" style="cursor:pointer;">
+                Troubleshoot
+            </li>
+
+            <li onclick="goToSection('historySection')" style="cursor:pointer;">
+                History
+            </li>
+
+            <li onclick="openSettings()" style="cursor:pointer;">
+                Settings
+            </li>
+        </ul>
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main" id="dashboardSection">
+
+        <h1>Network Dashboard</h1>
+        <p>Welcome to Network Health & Resolution System</p>
+
+        <div class="card">
+            <h3>Network Health</h3>
+            <h2 id="networkHealth">Checking...</h2>
+            <p id="networkHealthMessage">Checking network condition.</p>
+        </div>
+
+        <div class="card">
+            <h3>Connection Status</h3>
+            <h2 id="dashboardStatus">Checking...</h2>
+            <p>Browser connection status</p>
+        </div>
+
+        <div class="health-score">
+            <h3>Network Health Score</h3>
+            <h1 id="healthScore">Not calculated</h1>
+
+            <progress id="healthProgress" value="0" max="100"></progress>
+
+            <h3 id="healthMessage">Run a speed test first.</h3>
+
+            <p id="healthDetails">
+                Score is based on online status and measured download speed.
+            </p>
+        </div>
+
+        <div class="activity">
+            <h3>Recent Activity</h3>
+            <p id="recentStatus">Internet status: Checking...</p>
+            <p id="recentHealth">Network health: Checking...</p>
+        </div>
+
+
+        <!-- NETWORK STATUS -->
+
+        <div class="network-status" id="networkStatusSection">
+
+            <h3>Network Status</h3>
+
+            <p>Internet Status: <b id="internetStatus">Checking...</b></p>
+            <p>Connection Type: <b id="connectionType">Checking...</b></p>
+            <p>Effective Type: <b id="effectiveType">Checking...</b></p>
+            <p>Downlink: <b id="downlink">Checking...</b></p>
+
+            <button onclick="refreshNetworkStatus()" id="refreshButton">
+                Refresh Status
+            </button>
+
+            <p id="refreshMessage">Not refreshed yet.</p>
+
+        </div>
+
+
+        <!-- QUICK TROUBLESHOOTING -->
+
+        <div class="troubleshoot" id="troubleshootSection">
+
+            <h3>Quick Troubleshooting</h3>
+
+            <details>
+                <summary>No Internet</summary>
+                <p>1. Check Wi-Fi connection.</p>
+                <p>2. Restart your router.</p>
+                <p>3. Check internet cable.</p>
+            </details>
+
+            <details>
+                <summary>Slow Internet</summary>
+                <p>1. Close unused applications.</p>
+                <p>2. Restart your router.</p>
+                <p>3. Check internet speed.</p>
+            </details>
+
+            <details>
+                <summary>Wi-Fi Not Connecting</summary>
+                <p>1. Check your Wi-Fi password.</p>
+                <p>2. Turn Wi-Fi off and on.</p>
+                <p>3. Restart your device.</p>
+            </details>
+
+            <details>
+                <summary>Frequent Disconnection</summary>
+                <p>1. Move closer to the router.</p>
+                <p>2. Check router cables.</p>
+                <p>3. Restart your router.</p>
+            </details>
+
+        </div>
+
+
+        <!-- INTERACTIVE TROUBLESHOOTING -->
+
+        <div class="interactive">
+
+            <h3>Interactive Troubleshooting</h3>
+            <p>Select your network problem:</p>
+
+            <select id="issue" onchange="showSolutions()">
+                <option value="">Select a problem</option>
+                <option value="internet">No Internet</option>
+                <option value="slow">Slow Internet</option>
+                <option value="wifi">Wi-Fi Not Connecting</option>
+                <option value="disconnect">Frequent Disconnection</option>
+            </select>
+
+            <div id="solutionBox">
+                <p>Select a problem to see recommended solutions.</p>
+            </div>
+
+        </div>
+
+
+        <!-- NETWORK DIAGNOSTIC -->
+
+        <div class="diagnostic">
+
+            <h3>Network Diagnostic</h3>
+            <p>Check whether your device has internet access.</p>
+
+            <button onclick="checkConnection()">Check Connection</button>
+            <p id="result"></p>
+
+        </div>
+
+
+        <!-- SPEED TEST -->
+
+        <div class="diagnostic">
+
+            <h3>Network Speed Test</h3>
+            <p>Measure your approximate download speed.</p>
+
+            <button onclick="startSpeedTest()" id="speedButton">
+                Start Speed Test
+            </button>
+
+            <h2 id="speedResult">-- Mbps</h2>
+            <p id="speedMessage"></p>
+
+        </div>
+
+
+        <!-- ISP COMPLAINT REPORT -->
+
+        <div class="diagnostic">
+
+            <h3>ISP Complaint Report</h3>
+
+            <p>Select your network problem:</p>
+
+            <select id="complaintIssue">
+                <option value="">Select a problem</option>
+                <option value="No Internet Connection">No Internet Connection</option>
+                <option value="Slow Internet Speed">Slow Internet Speed</option>
+                <option value="Frequent Disconnection">Frequent Disconnection</option>
+                <option value="Wi-Fi Not Connecting">Wi-Fi Not Connecting</option>
+            </select>
+
+            <p>Describe your problem:</p>
+
+            <textarea
+                id="complaintDescription"
+                rows="4"
+                placeholder="Enter your network problem..."></textarea>
+
+            <br><br>
+
+            <button onclick="generateReport()">Generate Report</button>
+
+            <button id="downloadButton"
+                onclick="downloadReport()"
+                style="display:none;">
+                Download Report
+            </button>
+
+            <div id="complaintReport"
+                style="white-space: pre-wrap; margin-top: 15px;"></div>
+
+        </div>
+
+
+        <!-- SETTINGS -->
+
+        <div class="diagnostic" id="settingsSection">
+
+            <h3>Settings</h3>
+            <p>Manage your dashboard preferences.</p>
+
+            <br>
+
+            <h4>Theme Settings</h4>
+            <p>Choose your dashboard appearance:</p>
+
+            <select id="themeSelect" onchange="changeTheme()">
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+            </select>
+
+            <br><br>
+
+            <h4>Auto Refresh</h4>
+
+            <label>
+                <input type="checkbox" id="autoRefresh">
+                Enable automatic network status refresh
+            </label>
+
+            <p>Network status will refresh every 30 seconds.</p>
+
+            <br>
+
+            <button onclick="saveSettings()">Save Settings</button>
+            <button onclick="resetSettings()">Reset Settings</button>
+
+            <p id="settingsMessage"></p>
+
+        </div>
+
+
+        <!-- DIAGNOSTIC HISTORY -->
+
+        <div class="activity" id="historySection">
+
+            <h3>Diagnostic History</h3>
+
+            <div id="historyList">
+                <p>No history available.</p>
+            </div>
+
+            <button onclick="clearHistory()">Clear History</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // LOAD PREVIOUS SPEED
+
+        let savedSpeed = localStorage.getItem("nhrsLastSpeed");
+
+        let lastSpeed = savedSpeed !== null &&
+                        savedSpeed !== "" &&
+                        Number.isFinite(Number(savedSpeed))
+                        ? Number(savedSpeed)
+                        : null;
+
+
+        // SIDEBAR NAVIGATION
+
+        function goToSection(sectionId) {
+
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        function openSettings() {
+
+            document.getElementById("settingsSection").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // NETWORK STATUS
+
+        function checkNetworkStatus() {
+
+            let status = navigator.onLine ? "Online" : "Offline";
+
+            document.getElementById("internetStatus").innerHTML = status;
+            document.getElementById("dashboardStatus").innerHTML = status;
+
+            document.getElementById("recentStatus").innerHTML =
+                "Internet status: " + status;
+
+            let connection = navigator.connection ||
+                navigator.mozConnection ||
+                navigator.webkitConnection;
+
+            if (connection) {
+
+                document.getElementById("connectionType").innerHTML =
+                    connection.type || "Not available";
+
+                document.getElementById("effectiveType").innerHTML =
+                    connection.effectiveType || "Not available";
+
+                document.getElementById("downlink").innerHTML =
+                    connection.downlink !== undefined
+                    ? connection.downlink + " Mbps"
+                    : "Not available";
+
+            } else {
+
+                document.getElementById("connectionType").innerHTML =
+                    "Not supported by browser";
+
+                document.getElementById("effectiveType").innerHTML =
+                    "Not supported by browser";
+
+                document.getElementById("downlink").innerHTML =
+                    "Not supported by browser";
+
+            }
+
+            updateHealthScore();
+
+        }
+
+
+        // MANUAL REFRESH STATUS
+
+        function refreshNetworkStatus() {
+
+            let button = document.getElementById("refreshButton");
+            let message = document.getElementById("refreshMessage");
+
+            button.disabled = true;
+            button.innerHTML = "Refreshing...";
+
+            checkNetworkStatus();
+
+            message.innerHTML =
+                "Last refreshed: " + new Date().toLocaleTimeString();
+
+            button.disabled = false;
+            button.innerHTML = "Refresh Status";
+
+        }
+
+
+        // NETWORK HEALTH SCORE
+
+        function updateHealthScore() {
+
+            let score = 0;
+
+            let health = document.getElementById("networkHealth");
+            let message = document.getElementById("healthMessage");
+            let progress = document.getElementById("healthProgress");
+
+            health.className = "";
+            message.className = "";
+            progress.className = "";
+
+            if (!navigator.onLine) {
+
+                score = 0;
+
+            } else if (lastSpeed === null) {
+
+                document.getElementById("healthScore").innerHTML =
+                    "Not calculated";
+
+                progress.value = 0;
+
+                health.innerHTML = "Not calculated";
+                message.innerHTML = "Run a speed test first.";
+
+                document.getElementById("networkHealthMessage").innerHTML =
+                    "Run a speed test to check network health.";
+
+                document.getElementById("recentHealth").innerHTML =
+                    "Network health: Not calculated";
+
+                return;
+
+            } else {
+
+                score = Math.min(100, 60 + Math.round(lastSpeed * 2));
+
+            }
+
+            document.getElementById("healthScore").innerHTML =
+                score + "/100";
+
+            progress.value = score;
+
+            let status = "";
+
+            if (score >= 80) {
+
+                status = "Good";
+
+                health.classList.add("good");
+                message.classList.add("good");
+                progress.classList.add("good");
+
+            } else if (score >= 50) {
+
+                status = "Average";
+
+                health.classList.add("average");
+                message.classList.add("average");
+                progress.classList.add("average");
+
+            } else {
+
+                status = "Poor";
+
+                health.classList.add("poor");
+                message.classList.add("poor");
+                progress.classList.add("poor");
+
+            }
+
+            message.innerHTML = status;
+            health.innerHTML = status;
+
+            document.getElementById("networkHealthMessage").innerHTML =
+                "Your network score is " + score + "/100.";
+
+            document.getElementById("recentHealth").innerHTML =
+                "Network health: " + status;
+
+        }
+
+
+        // INTERACTIVE TROUBLESHOOTING
+
+        function showSolutions() {
+
+            let issue = document.getElementById("issue").value;
+
+            let box = document.getElementById("solutionBox");
+
+            let solutions = {
+
+                internet: [
+                    "Check your Wi-Fi connection.",
+                    "Restart your router.",
+                    "Check your internet cable."
+                ],
+
+                slow: [
+                    "Close unused applications.",
+                    "Restart your router.",
+                    "Run a network speed test."
+                ],
+
+                wifi: [
+                    "Check your Wi-Fi password.",
+                    "Turn Wi-Fi off and on.",
+                    "Restart your device."
+                ],
+
+                disconnect: [
+                    "Move closer to your router.",
+                    "Check your router cables.",
+                    "Restart your router."
+                ]
+
+            };
+
+            box.innerHTML = "";
+
+            if (issue === "") {
+
+                box.innerHTML =
+                    "<p>Select a problem to see recommended solutions.</p>";
+
+                return;
+
+            }
+
+            let heading = document.createElement("h4");
+            heading.textContent = "Recommended Solutions";
+            box.appendChild(heading);
+
+            let list = document.createElement("ol");
+
+            solutions[issue].forEach(function(step) {
+
+                let item = document.createElement("li");
+                item.textContent = step;
+                list.appendChild(item);
+
+            });
+
+            box.appendChild(list);
+
+        }
+
+
+        // SAVE HISTORY
+
+        function saveHistory(test, result) {
+
+            let history =
+                JSON.parse(localStorage.getItem("nhrsHistory")) || [];
+
+            history.unshift({
+
+                test: test,
+                result: result,
+                date: new Date().toLocaleString()
+
+            });
+
+            localStorage.setItem(
+                "nhrsHistory",
+                JSON.stringify(history)
+            );
+
+            showHistory();
+
+        }
+
+
+        // DISPLAY HISTORY
+
+        function showHistory() {
+
+            let history =
+                JSON.parse(localStorage.getItem("nhrsHistory")) || [];
+
+            let historyList =
+                document.getElementById("historyList");
+
+            historyList.innerHTML = "";
+
+            if (history.length === 0) {
+
+                historyList.innerHTML =
+                    "<p>No history available.</p>";
+
+                return;
+
+            }
+
+            history.forEach(function(item) {
+
+                let test = document.createElement("p");
+                let result = document.createElement("p");
+                let date = document.createElement("p");
+                let line = document.createElement("hr");
+
+                let bold = document.createElement("b");
+
+                bold.textContent = item.test;
+                test.appendChild(bold);
+
+                result.textContent = item.result;
+                date.textContent = item.date;
+
+                historyList.appendChild(test);
+                historyList.appendChild(result);
+                historyList.appendChild(date);
+                historyList.appendChild(line);
+
+            });
+
+        }
+
+
+        // CONNECTION DIAGNOSTIC
+
+        function checkConnection() {
+
+            let result = document.getElementById("result");
+
+            if (navigator.onLine) {
+
+                result.innerHTML =
+                    "Internet connection is available!";
+
+                saveHistory("Connection Test", "Connected");
+
+            } else {
+
+                result.innerHTML = "You are offline!";
+
+                saveHistory("Connection Test", "Offline");
+
+            }
+
+        }
+
+
+        // DOWNLOAD SPEED MEASUREMENT
+
+        async function checkSpeed(bytes) {
+
+            let controller = new AbortController();
+
+            let timeout = setTimeout(function() {
+                controller.abort();
+            }, 45000);
+
+            try {
+
+                let startTime = performance.now();
+
+                let response = await fetch(
+                    "https://speed.cloudflare.com/__down?bytes=" +
+                    bytes + "&t=" + Date.now(),
+                    {
+                        signal: controller.signal,
+                        cache: "no-store"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Download failed");
+                }
+
+                let data = await response.arrayBuffer();
+
+                let seconds =
+                    (performance.now() - startTime) / 1000;
+
+                if (data.byteLength === 0 || seconds <= 0) {
+                    throw new Error("Invalid speed result");
+                }
+
+                let megabits = (data.byteLength * 8) / 1000000;
+
+                return Number((megabits / seconds).toFixed(2));
+
+            } finally {
+
+                clearTimeout(timeout);
+
+            }
+
+        }
+
+
+        // NETWORK SPEED TEST
+
+        async function startSpeedTest() {
+
+            let button = document.getElementById("speedButton");
+
+            let speedResult =
+                document.getElementById("speedResult");
+
+            let message =
+                document.getElementById("speedMessage");
+
+            button.disabled = true;
+            button.innerHTML = "Testing...";
+            speedResult.innerHTML = "Testing...";
+            message.innerHTML = "Measuring download speed...";
+
+            try {
+
+                if (!navigator.onLine) {
+                    throw new Error("Offline");
+                }
+
+                let speed;
+
+                try {
+
+                    speed = await checkSpeed(5000000);
+
+                } catch (error) {
+
+                    message.innerHTML =
+                        "Retrying with a smaller test...";
+
+                    speed = await checkSpeed(1000000);
+
+                }
+
+                speedResult.innerHTML = speed + " Mbps";
+
+                message.innerHTML =
+                    "Approximate download speed";
+
+                lastSpeed = speed;
+
+                localStorage.setItem("nhrsLastSpeed", speed);
+
+                updateHealthScore();
+
+                saveHistory("Speed Test", speed + " Mbps");
+
+            } catch (error) {
+
+                speedResult.innerHTML = "-- Mbps";
+
+                if (!navigator.onLine) {
+
+                    message.innerHTML =
+                        "No internet connection. Check your network.";
+
+                } else if (error.name === "AbortError") {
+
+                    message.innerHTML =
+                        "Speed test timed out. Please try again.";
+
+                } else {
+
+                    message.innerHTML =
+                        "Speed test failed. Please try again.";
+
+                }
+
+            } finally {
+
+                button.disabled = false;
+                button.innerHTML = "Start Speed Test";
+
+            }
+
+        }
+
+
+        // ISP COMPLAINT REPORT
+
+        function generateReport() {
+
+            let issue =
+                document.getElementById("complaintIssue").value;
+
+            let description =
+                document.getElementById("complaintDescription").value.trim();
+
+            let report =
+                document.getElementById("complaintReport");
+
+            let downloadButton =
+                document.getElementById("downloadButton");
+
+            if (issue === "") {
+
+                report.textContent =
+                    "Please select your network problem.";
+
+                downloadButton.style.display = "none";
+
+                return;
+
+            }
+
+            if (description === "") {
+
+                report.textContent =
+                    "Please enter your problem description.";
+
+                downloadButton.style.display = "none";
+
+                return;
+
+            }
+
+            let status = navigator.onLine ? "Online" : "Offline";
+
+            let speed = lastSpeed !== null
+                ? lastSpeed + " Mbps"
+                : "Not tested";
+
+            let date = new Date().toLocaleString();
+
+            let reportText =
+                "====================================\n" +
+                "          ISP COMPLAINT REPORT\n" +
+                "====================================\n\n" +
+                "Network Health & Resolution System\n\n" +
+                "Issue: " + issue + "\n\n" +
+                "Description:\n" +
+                description + "\n\n" +
+                "Internet Status: " + status + "\n" +
+                "Last Download Speed: " + speed + "\n" +
+                "Date and Time: " + date + "\n\n" +
+                "------------------------------------\n" +
+                "Please investigate and resolve this network issue.\n";
+
+            report.textContent = reportText;
+
+            downloadButton.style.display = "inline-block";
+
+            saveHistory("ISP Complaint Report", issue);
+
+        }
+
+
+        // DOWNLOAD ISP COMPLAINT REPORT
+
+        function downloadReport() {
+
+            let report =
+                document.getElementById("complaintReport").textContent;
+
+            if (report === "") {
+                return;
+            }
+
+            let file = new Blob(
+                [report],
+                { type: "text/plain" }
+            );
+
+            let url = URL.createObjectURL(file);
+
+            let link = document.createElement("a");
+
+            link.href = url;
+            link.download = "ISP_Complaint_Report.txt";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            document.body.removeChild(link);
+
+            setTimeout(function() {
+                URL.revokeObjectURL(url);
+            }, 1000);
+
+        }
+
+
+        // SETTINGS
+
+        let refreshTimer = null;
+
+
+        // CHANGE THEME
+
+        function changeTheme() {
+
+            let theme = document.getElementById("themeSelect").value;
+
+            if (theme === "light") {
+
+                document.body.classList.add("light-mode");
+
+            } else {
+
+                document.body.classList.remove("light-mode");
+
+            }
+
+        }
+
+
+        // SAVE SETTINGS
+
+        function saveSettings() {
+
+            let theme =
+                document.getElementById("themeSelect").value;
+
+            let autoRefresh =
+                document.getElementById("autoRefresh").checked;
+
+            localStorage.setItem("nhrsTheme", theme);
+
+            localStorage.setItem(
+                "nhrsAutoRefresh",
+                autoRefresh
+            );
+
+            changeTheme();
+
+            if (autoRefresh) {
+
+                startAutoRefresh();
+
+            } else {
+
+                stopAutoRefresh();
+
+            }
+
+            document.getElementById("settingsMessage").innerHTML =
+                "Settings saved successfully!";
+
+        }
+
+
+        // AUTO REFRESH
+
+        function startAutoRefresh() {
+
+            stopAutoRefresh();
+
+            refreshTimer = setInterval(function() {
+
+                checkNetworkStatus();
+
+                document.getElementById("refreshMessage").innerHTML =
+                    "Last refreshed: " + new Date().toLocaleTimeString();
+
+            }, 30000);
+
+        }
+
+
+        function stopAutoRefresh() {
+
+            if (refreshTimer !== null) {
+
+                clearInterval(refreshTimer);
+
+                refreshTimer = null;
+
+            }
+
+        }
+
+
+        // LOAD SETTINGS
+
+        function loadSettings() {
+
+            let theme =
+                localStorage.getItem("nhrsTheme") || "dark";
+
+            let autoRefresh =
+                localStorage.getItem("nhrsAutoRefresh") === "true";
+
+            document.getElementById("themeSelect").value = theme;
+
+            document.getElementById("autoRefresh").checked =
+                autoRefresh;
+
+            changeTheme();
+
+            if (autoRefresh) {
+
+                startAutoRefresh();
+
+            }
+
+        }
+
+
+        // RESET SETTINGS
+
+        function resetSettings() {
+
+            localStorage.removeItem("nhrsTheme");
+
+            localStorage.removeItem("nhrsAutoRefresh");
+
+            document.getElementById("themeSelect").value = "dark";
+
+            document.getElementById("autoRefresh").checked = false;
+
+            changeTheme();
+
+            stopAutoRefresh();
+
+            document.getElementById("settingsMessage").innerHTML =
+                "Settings reset to default!";
+
+        }
+
+
+        // CLEAR HISTORY
+
+        function clearHistory() {
+
+            localStorage.removeItem("nhrsHistory");
+
+            showHistory();
+
+        }
+
+
+        // INITIAL LOADING
+
+        window.addEventListener("online", checkNetworkStatus);
+        window.addEventListener("offline", checkNetworkStatus);
+
+        checkNetworkStatus();
+
+        showHistory();
+
+        loadSettings();
+
+    </script>
+
+</body>
+</html>
