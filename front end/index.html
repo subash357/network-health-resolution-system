@@ -4,12 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NHRS - Network Health System</title>
+    <title>NHRS - Network Health & Resolution System</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* Light Mode */
-
         body.light-mode {
             background: #f1f5f9 !important;
             color: #172033 !important;
@@ -58,7 +56,8 @@
         #networkStatusSection,
         #troubleshootSection,
         #historySection,
-        #settingsSection {
+        #settingsSection,
+        #issueTrackingSection {
             scroll-margin-top: 20px;
         }
 
@@ -66,6 +65,77 @@
             color: #22c55e;
             margin-top: 12px;
             font-size: 14px;
+        }
+
+        #networkIssueList {
+            margin-top: 15px;
+        }
+
+        .issue-item {
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #475569;
+            border-radius: 8px;
+        }
+
+        .issue-item p {
+            margin: 8px 0;
+        }
+
+        .issue-status {
+            font-weight: bold;
+        }
+
+        .issue-status.pending {
+            color: #f59e0b;
+        }
+
+        .issue-status.in-progress {
+            color: #3b82f6;
+        }
+
+        .issue-status.resolved {
+            color: #22c55e;
+        }
+
+        .issue-status.closed {
+            color: #a78bfa;
+        }
+
+        .issue-status-select {
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 6px;
+            min-width: 150px;
+        }
+
+        .status-message {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        #issueMessage {
+            margin-top: 12px;
+        }
+
+        .issue-counts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .issue-count {
+            padding: 12px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            min-width: 100px;
+        }
+
+        .issue-count strong {
+            display: block;
+            font-size: 22px;
+            margin-top: 5px;
         }
     </style>
 </head>
@@ -79,28 +149,14 @@
         <p>Network Health System</p>
 
         <ul>
-            <li onclick="goToSection('dashboardSection')" style="cursor:pointer;">
-                Dashboard
-            </li>
-
-            <li onclick="goToSection('networkStatusSection')" style="cursor:pointer;">
-                Network Status
-            </li>
-
-            <li onclick="goToSection('troubleshootSection')" style="cursor:pointer;">
-                Troubleshoot
-            </li>
-
-            <li onclick="goToSection('historySection')" style="cursor:pointer;">
-                History
-            </li>
-
-            <li onclick="openSettings()" style="cursor:pointer;">
-                Settings
-            </li>
+            <li onclick="goToSection('dashboardSection')" style="cursor:pointer;">Dashboard</li>
+            <li onclick="goToSection('networkStatusSection')" style="cursor:pointer;">Network Status</li>
+            <li onclick="goToSection('troubleshootSection')" style="cursor:pointer;">Troubleshoot</li>
+            <li onclick="goToSection('issueTrackingSection')" style="cursor:pointer;">Issue Tracking</li>
+            <li onclick="goToSection('historySection')" style="cursor:pointer;">History</li>
+            <li onclick="openSettings()" style="cursor:pointer;">Settings</li>
         </ul>
     </div>
-
 
     <!-- MAIN CONTENT -->
 
@@ -124,11 +180,8 @@
         <div class="health-score">
             <h3>Network Health Score</h3>
             <h1 id="healthScore">Not calculated</h1>
-
             <progress id="healthProgress" value="0" max="100"></progress>
-
             <h3 id="healthMessage">Run a speed test first.</h3>
-
             <p id="healthDetails">
                 Score is based on online status and measured download speed.
             </p>
@@ -139,7 +192,6 @@
             <p id="recentStatus">Internet status: Checking...</p>
             <p id="recentHealth">Network health: Checking...</p>
         </div>
-
 
         <!-- NETWORK STATUS -->
 
@@ -159,7 +211,6 @@
             <p id="refreshMessage">Not refreshed yet.</p>
 
         </div>
-
 
         <!-- QUICK TROUBLESHOOTING -->
 
@@ -197,7 +248,6 @@
 
         </div>
 
-
         <!-- INTERACTIVE TROUBLESHOOTING -->
 
         <div class="interactive">
@@ -219,6 +269,86 @@
 
         </div>
 
+        <!-- NETWORK ISSUE TRACKING -->
+
+        <div class="diagnostic" id="issueTrackingSection">
+
+            <h3>Network Issue Tracking</h3>
+            <p>Report and track your network problems.</p>
+
+            <br>
+
+            <label>Issue Type:</label>
+
+            <select id="networkIssueType">
+                <option value="">Select an issue</option>
+                <option value="No Internet">No Internet</option>
+                <option value="Slow Internet">Slow Internet</option>
+                <option value="Wi-Fi Not Connecting">Wi-Fi Not Connecting</option>
+                <option value="Frequent Disconnection">Frequent Disconnection</option>
+            </select>
+
+            <br><br>
+
+            <label>Description:</label>
+
+            <textarea
+                id="networkIssueDescription"
+                rows="3"
+                placeholder="Describe your network problem..."></textarea>
+
+            <br><br>
+
+            <label>Suggested Solution:</label>
+
+            <textarea
+                id="networkIssueSolution"
+                rows="3"
+                placeholder="Enter the suggested solution..."></textarea>
+
+            <br><br>
+
+            <button onclick="saveNetworkIssue()" id="issueSubmitButton">
+                Submit Issue
+            </button>
+
+            <p id="issueMessage"></p>
+
+            <hr>
+
+            <h3>Reported Issues</h3>
+
+            <div class="issue-counts">
+                <div class="issue-count">
+                    Pending
+                    <strong id="pendingCount">0</strong>
+                </div>
+
+                <div class="issue-count">
+                    In Progress
+                    <strong id="progressCount">0</strong>
+                </div>
+
+                <div class="issue-count">
+                    Resolved
+                    <strong id="resolvedCount">0</strong>
+                </div>
+
+                <div class="issue-count">
+                    Closed
+                    <strong id="closedCount">0</strong>
+                </div>
+            </div>
+
+            <div id="networkIssueList">
+                <p>Loading issues...</p>
+            </div>
+
+            <button onclick="loadNetworkIssues()">
+                Refresh Issues
+            </button>
+
+        </div>
 
         <!-- NETWORK DIAGNOSTIC -->
 
@@ -231,7 +361,6 @@
             <p id="result"></p>
 
         </div>
-
 
         <!-- SPEED TEST -->
 
@@ -248,7 +377,6 @@
             <p id="speedMessage"></p>
 
         </div>
-
 
         <!-- ISP COMPLAINT REPORT -->
 
@@ -288,7 +416,6 @@
 
         </div>
 
-
         <!-- SETTINGS -->
 
         <div class="diagnostic" id="settingsSection">
@@ -326,7 +453,6 @@
 
         </div>
 
-
         <!-- DIAGNOSTIC HISTORY -->
 
         <div class="activity" id="historySection">
@@ -334,7 +460,7 @@
             <h3>Diagnostic History</h3>
 
             <div id="historyList">
-                <p>No history available.</p>
+                <p>Loading history...</p>
             </div>
 
             <button onclick="clearHistory()">Clear History</button>
@@ -343,10 +469,11 @@
 
     </div>
 
-
     <!-- JAVASCRIPT -->
 
     <script>
+
+        const backendBaseURL = "http://localhost:5001";
 
         // LOAD PREVIOUS SPEED
 
@@ -358,7 +485,6 @@
                         ? Number(savedSpeed)
                         : null;
 
-
         // SIDEBAR NAVIGATION
 
         function goToSection(sectionId) {
@@ -369,7 +495,6 @@
 
         }
 
-
         function openSettings() {
 
             document.getElementById("settingsSection").scrollIntoView({
@@ -378,17 +503,16 @@
 
         }
 
-
         // NETWORK STATUS
 
         function checkNetworkStatus() {
 
             let status = navigator.onLine ? "Online" : "Offline";
 
-            document.getElementById("internetStatus").innerHTML = status;
-            document.getElementById("dashboardStatus").innerHTML = status;
+            document.getElementById("internetStatus").textContent = status;
+            document.getElementById("dashboardStatus").textContent = status;
 
-            document.getElementById("recentStatus").innerHTML =
+            document.getElementById("recentStatus").textContent =
                 "Internet status: " + status;
 
             let connection = navigator.connection ||
@@ -397,26 +521,26 @@
 
             if (connection) {
 
-                document.getElementById("connectionType").innerHTML =
+                document.getElementById("connectionType").textContent =
                     connection.type || "Not available";
 
-                document.getElementById("effectiveType").innerHTML =
+                document.getElementById("effectiveType").textContent =
                     connection.effectiveType || "Not available";
 
-                document.getElementById("downlink").innerHTML =
+                document.getElementById("downlink").textContent =
                     connection.downlink !== undefined
                     ? connection.downlink + " Mbps"
                     : "Not available";
 
             } else {
 
-                document.getElementById("connectionType").innerHTML =
+                document.getElementById("connectionType").textContent =
                     "Not supported by browser";
 
-                document.getElementById("effectiveType").innerHTML =
+                document.getElementById("effectiveType").textContent =
                     "Not supported by browser";
 
-                document.getElementById("downlink").innerHTML =
+                document.getElementById("downlink").textContent =
                     "Not supported by browser";
 
             }
@@ -424,7 +548,6 @@
             updateHealthScore();
 
         }
-
 
         // MANUAL REFRESH STATUS
 
@@ -434,18 +557,17 @@
             let message = document.getElementById("refreshMessage");
 
             button.disabled = true;
-            button.innerHTML = "Refreshing...";
+            button.textContent = "Refreshing...";
 
             checkNetworkStatus();
 
-            message.innerHTML =
+            message.textContent =
                 "Last refreshed: " + new Date().toLocaleTimeString();
 
             button.disabled = false;
-            button.innerHTML = "Refresh Status";
+            button.textContent = "Refresh Status";
 
         }
-
 
         // NETWORK HEALTH SCORE
 
@@ -467,18 +589,18 @@
 
             } else if (lastSpeed === null) {
 
-                document.getElementById("healthScore").innerHTML =
+                document.getElementById("healthScore").textContent =
                     "Not calculated";
 
                 progress.value = 0;
 
-                health.innerHTML = "Not calculated";
-                message.innerHTML = "Run a speed test first.";
+                health.textContent = "Not calculated";
+                message.textContent = "Run a speed test first.";
 
-                document.getElementById("networkHealthMessage").innerHTML =
+                document.getElementById("networkHealthMessage").textContent =
                     "Run a speed test to check network health.";
 
-                document.getElementById("recentHealth").innerHTML =
+                document.getElementById("recentHealth").textContent =
                     "Network health: Not calculated";
 
                 return;
@@ -489,7 +611,7 @@
 
             }
 
-            document.getElementById("healthScore").innerHTML =
+            document.getElementById("healthScore").textContent =
                 score + "/100";
 
             progress.value = score;
@@ -522,24 +644,22 @@
 
             }
 
-            message.innerHTML = status;
-            health.innerHTML = status;
+            message.textContent = status;
+            health.textContent = status;
 
-            document.getElementById("networkHealthMessage").innerHTML =
+            document.getElementById("networkHealthMessage").textContent =
                 "Your network score is " + score + "/100.";
 
-            document.getElementById("recentHealth").innerHTML =
+            document.getElementById("recentHealth").textContent =
                 "Network health: " + status;
 
         }
-
 
         // INTERACTIVE TROUBLESHOOTING
 
         function showSolutions() {
 
             let issue = document.getElementById("issue").value;
-
             let box = document.getElementById("solutionBox");
 
             let solutions = {
@@ -574,8 +694,8 @@
 
             if (issue === "") {
 
-                box.innerHTML =
-                    "<p>Select a problem to see recommended solutions.</p>";
+                box.textContent =
+                    "Select a problem to see recommended solutions.";
 
                 return;
 
@@ -599,77 +719,108 @@
 
         }
 
+        // SAVE HISTORY TO BACKEND
 
-        // SAVE HISTORY
+        async function saveHistory(test, result) {
 
-        function saveHistory(test, result) {
+            try {
 
-            let history =
-                JSON.parse(localStorage.getItem("nhrsHistory")) || [];
+                const response = await fetch(
+                    backendBaseURL + "/api/history",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            test: test,
+                            result: result
+                        })
+                    }
+                );
 
-            history.unshift({
+                if (!response.ok) {
+                    throw new Error("Unable to save history");
+                }
 
-                test: test,
-                result: result,
-                date: new Date().toLocaleString()
+                const data = await response.json();
 
-            });
+                console.log("History saved in backend:", data);
 
-            localStorage.setItem(
-                "nhrsHistory",
-                JSON.stringify(history)
-            );
+                await showHistory();
 
-            showHistory();
+            } catch (error) {
+
+                console.error("Backend history save failed:", error);
+
+                document.getElementById("historyList").textContent =
+                    "Unable to save history. Check backend connection.";
+
+            }
 
         }
 
+        // DISPLAY HISTORY FROM BACKEND
 
-        // DISPLAY HISTORY
-
-        function showHistory() {
-
-            let history =
-                JSON.parse(localStorage.getItem("nhrsHistory")) || [];
+        async function showHistory() {
 
             let historyList =
                 document.getElementById("historyList");
 
-            historyList.innerHTML = "";
+            try {
 
-            if (history.length === 0) {
+                const response = await fetch(
+                    backendBaseURL + "/api/history"
+                );
 
-                historyList.innerHTML =
-                    "<p>No history available.</p>";
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve history");
+                }
 
-                return;
+                const history = await response.json();
+
+                historyList.innerHTML = "";
+
+                if (!history.data || history.data.length === 0) {
+
+                    historyList.textContent = "No history available.";
+
+                    return;
+
+                }
+
+                history.data.forEach(function(item) {
+
+                    let test = document.createElement("p");
+                    let result = document.createElement("p");
+                    let date = document.createElement("p");
+                    let line = document.createElement("hr");
+
+                    let bold = document.createElement("b");
+
+                    bold.textContent = item.test;
+                    test.appendChild(bold);
+
+                    result.textContent = item.result;
+                    date.textContent = item.date;
+
+                    historyList.appendChild(test);
+                    historyList.appendChild(result);
+                    historyList.appendChild(date);
+                    historyList.appendChild(line);
+
+                });
+
+            } catch (error) {
+
+                console.error("Backend history retrieval failed:", error);
+
+                historyList.textContent =
+                    "Unable to load history. Check backend connection.";
 
             }
 
-            history.forEach(function(item) {
-
-                let test = document.createElement("p");
-                let result = document.createElement("p");
-                let date = document.createElement("p");
-                let line = document.createElement("hr");
-
-                let bold = document.createElement("b");
-
-                bold.textContent = item.test;
-                test.appendChild(bold);
-
-                result.textContent = item.result;
-                date.textContent = item.date;
-
-                historyList.appendChild(test);
-                historyList.appendChild(result);
-                historyList.appendChild(date);
-                historyList.appendChild(line);
-
-            });
-
         }
-
 
         // CONNECTION DIAGNOSTIC
 
@@ -679,21 +830,20 @@
 
             if (navigator.onLine) {
 
-                result.innerHTML =
-                    "Internet connection is available!";
+                result.textContent =
+                    "Browser reports that a network connection is available.";
 
                 saveHistory("Connection Test", "Connected");
 
             } else {
 
-                result.innerHTML = "You are offline!";
+                result.textContent = "You are offline!";
 
                 saveHistory("Connection Test", "Offline");
 
             }
 
         }
-
 
         // DOWNLOAD SPEED MEASUREMENT
 
@@ -743,7 +893,6 @@
 
         }
 
-
         // NETWORK SPEED TEST
 
         async function startSpeedTest() {
@@ -757,9 +906,9 @@
                 document.getElementById("speedMessage");
 
             button.disabled = true;
-            button.innerHTML = "Testing...";
-            speedResult.innerHTML = "Testing...";
-            message.innerHTML = "Measuring download speed...";
+            button.textContent = "Testing...";
+            speedResult.textContent = "Testing...";
+            message.textContent = "Measuring download speed...";
 
             try {
 
@@ -775,16 +924,16 @@
 
                 } catch (error) {
 
-                    message.innerHTML =
+                    message.textContent =
                         "Retrying with a smaller test...";
 
                     speed = await checkSpeed(1000000);
 
                 }
 
-                speedResult.innerHTML = speed + " Mbps";
+                speedResult.textContent = speed + " Mbps";
 
-                message.innerHTML =
+                message.textContent =
                     "Approximate download speed";
 
                 lastSpeed = speed;
@@ -797,21 +946,21 @@
 
             } catch (error) {
 
-                speedResult.innerHTML = "-- Mbps";
+                speedResult.textContent = "-- Mbps";
 
                 if (!navigator.onLine) {
 
-                    message.innerHTML =
+                    message.textContent =
                         "No internet connection. Check your network.";
 
                 } else if (error.name === "AbortError") {
 
-                    message.innerHTML =
+                    message.textContent =
                         "Speed test timed out. Please try again.";
 
                 } else {
 
-                    message.innerHTML =
+                    message.textContent =
                         "Speed test failed. Please try again.";
 
                 }
@@ -819,12 +968,311 @@
             } finally {
 
                 button.disabled = false;
-                button.innerHTML = "Start Speed Test";
+                button.textContent = "Start Speed Test";
 
             }
 
         }
 
+        // NETWORK ISSUE TRACKING - SAVE ISSUE
+
+        async function saveNetworkIssue() {
+
+            const issueType =
+                document.getElementById("networkIssueType").value;
+
+            const description =
+                document.getElementById("networkIssueDescription").value.trim();
+
+            const solution =
+                document.getElementById("networkIssueSolution").value.trim();
+
+            const message =
+                document.getElementById("issueMessage");
+
+            const button =
+                document.getElementById("issueSubmitButton");
+
+            if (!issueType || !description) {
+
+                message.textContent =
+                    "Please select an issue and enter its description.";
+
+                return;
+
+            }
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch(
+                    backendBaseURL + "/api/issues",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            issue_type: issueType,
+                            description: description,
+                            solution: solution
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to save issue.");
+                }
+
+                message.textContent =
+                    "Network issue submitted successfully! Issue ID: " +
+                    data.issueId + " | Status: Pending";
+
+                document.getElementById("networkIssueType").value = "";
+                document.getElementById("networkIssueDescription").value = "";
+                document.getElementById("networkIssueSolution").value = "";
+
+                await loadNetworkIssues();
+
+            } catch (error) {
+
+                console.error("Issue submission failed:", error);
+
+                message.textContent =
+                    "Unable to submit issue. Please check backend connection.";
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Submit Issue";
+
+            }
+
+        }
+
+        // NETWORK ISSUE TRACKING - UPDATE STATUS
+
+        async function updateIssueStatus(issueId, newStatus, selectElement) {
+
+            const messageElement =
+                document.getElementById("statusMessage" + issueId);
+
+            const previousStatus = selectElement.dataset.previousStatus;
+
+            selectElement.disabled = true;
+            messageElement.textContent = "Updating status...";
+
+            try {
+
+                const response = await fetch(
+                    backendBaseURL + "/api/issues/" + issueId + "/status",
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Status update failed.");
+                }
+
+                selectElement.dataset.previousStatus = newStatus;
+
+                messageElement.textContent =
+                    "Status updated successfully!";
+
+                await loadNetworkIssues();
+
+            } catch (error) {
+
+                console.error("Status update failed:", error);
+
+                messageElement.textContent =
+                    "Unable to update status. Please try again.";
+
+                if (previousStatus) {
+                    selectElement.value = previousStatus;
+                }
+
+            } finally {
+
+                selectElement.disabled = false;
+
+            }
+
+        }
+
+        // NETWORK ISSUE TRACKING - DISPLAY ISSUES
+
+        async function loadNetworkIssues() {
+
+            const issueList =
+                document.getElementById("networkIssueList");
+
+            issueList.textContent = "Loading issues...";
+
+            try {
+
+                const response = await fetch(
+                    backendBaseURL + "/api/issues"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve network issues.");
+                }
+
+                const data = await response.json();
+
+                issueList.innerHTML = "";
+
+                const counts = {
+                    "Pending": 0,
+                    "In Progress": 0,
+                    "Resolved": 0,
+                    "Closed": 0
+                };
+
+                if (!data.data || data.data.length === 0) {
+
+                    document.getElementById("pendingCount").textContent = 0;
+                    document.getElementById("progressCount").textContent = 0;
+                    document.getElementById("resolvedCount").textContent = 0;
+                    document.getElementById("closedCount").textContent = 0;
+
+                    issueList.textContent = "No network issues reported yet.";
+
+                    return;
+
+                }
+
+                data.data.forEach(function(issue) {
+
+                    if (Object.prototype.hasOwnProperty.call(counts, issue.status)) {
+                        counts[issue.status]++;
+                    }
+
+                    const item = document.createElement("div");
+                    item.className = "issue-item";
+
+                    const title = document.createElement("h4");
+                    title.textContent =
+                        "Issue #" + issue.issue_id + " - " + issue.issue_type;
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        "Description: " + issue.description;
+
+                    const solution = document.createElement("p");
+                    solution.textContent =
+                        "Suggested Solution: " +
+                        (issue.solution || "Not provided");
+
+                    const status = document.createElement("p");
+                    status.className = "issue-status";
+
+                    const statusClass = String(issue.status || "")
+                        .toLowerCase()
+                        .replace(/\s+/g, "-");
+
+                    status.classList.add(statusClass);
+                    status.textContent = "Current Status: " + issue.status;
+
+                    const statusLabel = document.createElement("label");
+                    statusLabel.textContent = "Update Status: ";
+
+                    const statusSelect = document.createElement("select");
+                    statusSelect.className = "issue-status-select";
+
+                    const statuses = [
+                        "Pending",
+                        "In Progress",
+                        "Resolved",
+                        "Closed"
+                    ];
+
+                    statuses.forEach(function(statusValue) {
+
+                        const option = document.createElement("option");
+
+                        option.value = statusValue;
+                        option.textContent = statusValue;
+
+                        if (issue.status === statusValue) {
+                            option.selected = true;
+                        }
+
+                        statusSelect.appendChild(option);
+
+                    });
+
+                    statusSelect.dataset.previousStatus = issue.status;
+
+                    const statusMessage = document.createElement("p");
+                    statusMessage.className = "status-message";
+                    statusMessage.id = "statusMessage" + issue.issue_id;
+
+                    statusSelect.addEventListener("change", function() {
+
+                        updateIssueStatus(
+                            issue.issue_id,
+                            statusSelect.value,
+                            statusSelect
+                        );
+
+                    });
+
+                    const date = document.createElement("p");
+                    date.textContent =
+                        "Reported: " +
+                        new Date(issue.created_at).toLocaleString();
+
+                    item.appendChild(title);
+                    item.appendChild(description);
+                    item.appendChild(solution);
+                    item.appendChild(status);
+                    item.appendChild(statusLabel);
+                    item.appendChild(statusSelect);
+                    item.appendChild(statusMessage);
+                    item.appendChild(date);
+
+                    issueList.appendChild(item);
+
+                });
+
+                document.getElementById("pendingCount").textContent =
+                    counts["Pending"];
+
+                document.getElementById("progressCount").textContent =
+                    counts["In Progress"];
+
+                document.getElementById("resolvedCount").textContent =
+                    counts["Resolved"];
+
+                document.getElementById("closedCount").textContent =
+                    counts["Closed"];
+
+            } catch (error) {
+
+                console.error("Issue retrieval failed:", error);
+
+                issueList.textContent =
+                    "Unable to load issues. Check backend connection.";
+
+            }
+
+        }
 
         // ISP COMPLAINT REPORT
 
@@ -894,7 +1342,6 @@
 
         }
 
-
         // DOWNLOAD ISP COMPLAINT REPORT
 
         function downloadReport() {
@@ -930,13 +1377,9 @@
 
         }
 
-
         // SETTINGS
 
         let refreshTimer = null;
-
-
-        // CHANGE THEME
 
         function changeTheme() {
 
@@ -953,9 +1396,6 @@
             }
 
         }
-
-
-        // SAVE SETTINGS
 
         function saveSettings() {
 
@@ -984,13 +1424,10 @@
 
             }
 
-            document.getElementById("settingsMessage").innerHTML =
+            document.getElementById("settingsMessage").textContent =
                 "Settings saved successfully!";
 
         }
-
-
-        // AUTO REFRESH
 
         function startAutoRefresh() {
 
@@ -1000,13 +1437,12 @@
 
                 checkNetworkStatus();
 
-                document.getElementById("refreshMessage").innerHTML =
+                document.getElementById("refreshMessage").textContent =
                     "Last refreshed: " + new Date().toLocaleTimeString();
 
             }, 30000);
 
         }
-
 
         function stopAutoRefresh() {
 
@@ -1019,9 +1455,6 @@
             }
 
         }
-
-
-        // LOAD SETTINGS
 
         function loadSettings() {
 
@@ -1046,9 +1479,6 @@
 
         }
 
-
-        // RESET SETTINGS
-
         function resetSettings() {
 
             localStorage.removeItem("nhrsTheme");
@@ -1063,22 +1493,55 @@
 
             stopAutoRefresh();
 
-            document.getElementById("settingsMessage").innerHTML =
+            document.getElementById("settingsMessage").textContent =
                 "Settings reset to default!";
 
         }
 
-
         // CLEAR HISTORY
 
-        function clearHistory() {
+        async function clearHistory() {
 
-            localStorage.removeItem("nhrsHistory");
+            let confirmClear = confirm(
+                "Are you sure you want to clear all diagnostic history?"
+            );
 
-            showHistory();
+            if (!confirmClear) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    backendBaseURL + "/api/history",
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to clear history");
+                }
+
+                const data = await response.json();
+
+                console.log("History cleared:", data);
+
+                await showHistory();
+
+                alert("Diagnostic history cleared successfully!");
+
+            } catch (error) {
+
+                console.error("History clear failed:", error);
+
+                alert(
+                    "Unable to clear history. Please check backend connection."
+                );
+
+            }
 
         }
-
 
         // INITIAL LOADING
 
@@ -1089,9 +1552,15 @@
 
         showHistory();
 
+        loadNetworkIssues();
+
         loadSettings();
 
     </script>
+
+    <!-- CONNECT BACKEND JAVASCRIPT -->
+
+    <script src="app.js"></script>
 
 </body>
 </html>
