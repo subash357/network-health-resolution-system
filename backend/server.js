@@ -4,7 +4,7 @@ const cors = require("cors");
 const db = require("./db");
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 // Middleware
 app.use(cors());
@@ -273,5 +273,5 @@ app.use((req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`NHRS Server running at http://localhost:${PORT}`);
+    console.log(`NHRS Server running on port ${PORT}`);
 });
