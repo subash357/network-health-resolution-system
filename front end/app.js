@@ -1,9 +1,9 @@
 
-const backendURL = "http://localhost:5001/api/health";
+const API_BASE_URL = "https://nhrs-backend.onrender.com";
 
 async function checkBackendConnection() {
     try {
-        const response = await fetch(backendURL);
+        const response = await fetch(`${API_BASE_URL}/api/health`);
 
         if (!response.ok) {
             throw new Error("Backend request failed");
@@ -11,14 +11,11 @@ async function checkBackendConnection() {
 
         const data = await response.json();
 
-        console.log("Backend Connected!");
-        console.log(data);
-
+        console.log("Backend Connected!", data);
         showBackendStatus("Backend Connected", "green");
 
     } catch (error) {
-        console.log("Backend Connection Failed:", error);
-
+        console.error("Backend Connection Failed:", error);
         showBackendStatus("Backend Disconnected", "red");
     }
 }
@@ -41,6 +38,39 @@ function showBackendStatus(message, color) {
     status.style.color = "white";
     status.style.borderRadius = "8px";
     status.style.zIndex = "9999";
+}
+
+// Submit a network issue
+async function submitNetworkIssue(issueType, description, solution = "") {
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/issues`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                issue_type: issueType,
+                description: description,
+                solution: solution
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Issue submission failed");
+        }
+
+        alert("Network issue submitted successfully!");
+        console.log("Saved issue:", result.data);
+
+        return true;
+
+    } catch (error) {
+        console.error("Issue Submission Error:", error);
+        alert("Unable to submit issue. " + error.message);
+        return false;
+    }
 }
 
 checkBackendConnection();
