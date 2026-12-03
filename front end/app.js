@@ -1,6 +1,7 @@
 
 const API_BASE_URL = "https://nhrs-backend.onrender.com";
 
+// Check Backend Connection
 async function checkBackendConnection() {
     try {
         const response = await fetch(`${API_BASE_URL}/api/health`);
@@ -20,6 +21,7 @@ async function checkBackendConnection() {
     }
 }
 
+// Display Small Backend Status Notification
 function showBackendStatus(message, color) {
     let status = document.getElementById("backendStatus");
 
@@ -30,17 +32,23 @@ function showBackendStatus(message, color) {
     }
 
     status.innerText = message;
+
     status.style.position = "fixed";
-    status.style.bottom = "15px";
-    status.style.right = "15px";
-    status.style.padding = "12px 18px";
-    status.style.background = color;
+    status.style.bottom = "12px";
+    status.style.right = "12px";
+    status.style.padding = "6px 10px";
+    status.style.fontSize = "11px";
+    status.style.fontWeight = "500";
+    status.style.background =
+        color === "green" ? "#15803d" : "#dc2626";
     status.style.color = "white";
-    status.style.borderRadius = "8px";
+    status.style.borderRadius = "6px";
     status.style.zIndex = "9999";
+    status.style.opacity = "0.9";
+    status.style.boxShadow = "0 2px 8px rgba(0,0,0,0.2)";
 }
 
-// Submit a network issue
+// Submit a Network Issue
 async function submitNetworkIssue(issueType, description, solution = "") {
     try {
         const response = await fetch(`${API_BASE_URL}/api/issues`, {
@@ -62,15 +70,19 @@ async function submitNetworkIssue(issueType, description, solution = "") {
         }
 
         alert("Network issue submitted successfully!");
+
         console.log("Saved issue:", result.data);
 
         return true;
 
     } catch (error) {
         console.error("Issue Submission Error:", error);
+
         alert("Unable to submit issue. " + error.message);
+
         return false;
     }
 }
 
+// Start Backend Connection Check
 checkBackendConnection();
